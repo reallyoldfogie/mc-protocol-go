@@ -8,7 +8,6 @@ import (
 	"github.com/pkg/errors"
 	"github.com/reallyoldfogie/mc-protocol-go/models"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -1084,9 +1083,6 @@ func (t *Teams) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t Teams) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[Teams.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Team.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

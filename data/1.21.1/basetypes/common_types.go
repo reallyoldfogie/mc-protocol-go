@@ -7,7 +7,6 @@ import (
 	"github.com/pkg/errors"
 	"github.com/reallyoldfogie/mc-protocol-go/models"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -112,9 +111,6 @@ func (t *CommonCookieRequest) ReadFrom(r io.Reader) (totalBytes int64, err error
 func (t CommonCookieRequest) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[CommonCookieRequest.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Cookie.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -165,9 +161,6 @@ func (t *CommonCustomReportDetailsDetailsArrayType) ReadFrom(r io.Reader) (total
 func (t CommonCustomReportDetailsDetailsArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[CommonCustomReportDetailsDetailsArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Key.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -319,9 +312,6 @@ func (t *CommonCustomReportDetails) ReadFrom(r io.Reader) (totalBytes int64, err
 func (t CommonCustomReportDetails) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[CommonCustomReportDetails.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Details.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -568,9 +558,6 @@ func (t *CommonAddResourcePack) ReadFrom(r io.Reader) (totalBytes int64, err err
 func (t CommonAddResourcePack) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[CommonAddResourcePack.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Uuid.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -709,9 +696,6 @@ func (t *CommonRemoveResourcePack) ReadFrom(r io.Reader) (totalBytes int64, err 
 func (t CommonRemoveResourcePack) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[CommonRemoveResourcePack.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Uuid.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -854,9 +838,6 @@ func (t *CommonTransfer) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t CommonTransfer) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[CommonTransfer.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Host.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1012,9 +993,6 @@ func (t *CommonCookieResponse) ReadFrom(r io.Reader) (totalBytes int64, err erro
 func (t CommonCookieResponse) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[CommonCookieResponse.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Key.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1162,9 +1140,6 @@ func (t *CommonStoreCookie) ReadFrom(r io.Reader) (totalBytes int64, err error) 
 func (t CommonStoreCookie) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[CommonStoreCookie.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Key.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1316,9 +1291,6 @@ func (t *CommonServerLinksLinksArrayType) ReadFrom(r io.Reader) (totalBytes int6
 func (t CommonServerLinksLinksArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[CommonServerLinksLinksArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.HasKnownType.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1550,9 +1522,6 @@ func (t *CommonServerLinks) ReadFrom(r io.Reader) (totalBytes int64, err error) 
 func (t CommonServerLinks) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[CommonServerLinks.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Links.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1615,9 +1584,6 @@ func (t *CommonSelectKnownPacksPacksArrayType) ReadFrom(r io.Reader) (totalBytes
 func (t CommonSelectKnownPacksPacksArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[CommonSelectKnownPacksPacksArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Namespace.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1782,9 +1748,6 @@ func (t *CommonSelectKnownPacks) ReadFrom(r io.Reader) (totalBytes int64, err er
 func (t CommonSelectKnownPacks) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[CommonSelectKnownPacks.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Packs.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -2119,9 +2082,6 @@ func (t *CommonSettings) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t CommonSettings) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[CommonSettings.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Locale.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

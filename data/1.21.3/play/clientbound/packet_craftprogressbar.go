@@ -7,7 +7,6 @@ import (
 	"github.com/pkg/errors"
 	"github.com/reallyoldfogie/mc-protocol-go/data/1.21.3/basetypes"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -176,9 +175,6 @@ func (t *CraftProgressBar) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t CraftProgressBar) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[CraftProgressBar.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.WindowId.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

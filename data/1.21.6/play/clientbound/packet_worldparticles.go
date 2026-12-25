@@ -7,7 +7,6 @@ import (
 	"github.com/pkg/errors"
 	"github.com/reallyoldfogie/mc-protocol-go/data/1.21.6/basetypes"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -432,9 +431,6 @@ func (t *WorldParticles) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t WorldParticles) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[WorldParticles.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.LongDistance.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

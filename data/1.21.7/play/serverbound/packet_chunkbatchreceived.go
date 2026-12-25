@@ -6,7 +6,6 @@ import (
 	pk "github.com/Tnze/go-mc/net/packet"
 	"github.com/pkg/errors"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -111,9 +110,6 @@ func (t *ChunkBatchReceived) ReadFrom(r io.Reader) (totalBytes int64, err error)
 func (t ChunkBatchReceived) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ChunkBatchReceived.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.ChunksPerTick.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

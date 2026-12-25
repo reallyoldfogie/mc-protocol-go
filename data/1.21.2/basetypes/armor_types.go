@@ -6,7 +6,6 @@ import (
 	"github.com/pkg/errors"
 	"github.com/reallyoldfogie/mc-protocol-go/models"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -51,9 +50,6 @@ func (t *ArmorTrimMaterialOverrideArmorAssetsArrayType) ReadFrom(r io.Reader) (t
 func (t ArmorTrimMaterialOverrideArmorAssetsArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ArmorTrimMaterialOverrideArmorAssetsArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Key.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -169,9 +165,6 @@ func (t *ArmorTrimMaterial) ReadFrom(r io.Reader) (totalBytes int64, err error) 
 func (t ArmorTrimMaterial) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ArmorTrimMaterial.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.AssetName.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -261,9 +254,6 @@ func (t *ArmorTrimPattern) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t ArmorTrimPattern) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ArmorTrimPattern.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.AssetId.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

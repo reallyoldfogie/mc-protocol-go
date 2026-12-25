@@ -6,7 +6,6 @@ import (
 	pk "github.com/Tnze/go-mc/net/packet"
 	"github.com/pkg/errors"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -111,9 +110,6 @@ func (t *WorldBorderWarningReach) ReadFrom(r io.Reader) (totalBytes int64, err e
 func (t WorldBorderWarningReach) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[WorldBorderWarningReach.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.WarningBlocks.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

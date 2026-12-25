@@ -7,7 +7,6 @@ import (
 	"github.com/pkg/errors"
 	"github.com/reallyoldfogie/mc-protocol-go/data/26.1/basetypes"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -144,9 +143,6 @@ func (t *DebugChunkValue) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t DebugChunkValue) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[DebugChunkValue.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.ChunkPos.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

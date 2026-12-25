@@ -7,7 +7,6 @@ import (
 	"github.com/pkg/errors"
 	"github.com/reallyoldfogie/mc-protocol-go/models"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -76,9 +75,6 @@ func (t *InstrumentData) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t InstrumentData) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[InstrumentData.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.SoundEvent.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -168,9 +164,6 @@ func (t *JukeboxSongData) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t JukeboxSongData) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[JukeboxSongData.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.SoundEvent.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -248,9 +241,6 @@ func (t *Vec3f) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t Vec3f) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[Vec3f.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.X.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -311,9 +301,6 @@ func (t *BannerPattern) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t BannerPattern) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[BannerPattern.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.AssetId.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -435,9 +422,6 @@ func (t *SlotComponentDataWrittenBookContent) ReadFrom(r io.Reader) (totalBytes 
 func (t SlotComponentDataWrittenBookContent) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataWrittenBookContent.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.RawTitle.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -636,9 +620,6 @@ func (t *SlotComponentDataJukeboxPlayable) ReadFrom(r io.Reader) (totalBytes int
 func (t SlotComponentDataJukeboxPlayable) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataJukeboxPlayable.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.HasHolder.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -837,9 +818,6 @@ func (t *SlotComponentDataEquippable) ReadFrom(r io.Reader) (totalBytes int64, e
 func (t SlotComponentDataEquippable) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataEquippable.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Slot.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -930,9 +908,6 @@ func (t *SlotComponentDataDeathProtection) ReadFrom(r io.Reader) (totalBytes int
 func (t SlotComponentDataDeathProtection) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataDeathProtection.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Effects.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -983,9 +958,6 @@ func (t *SlotComponentDataEnchantmentsEnchantmentsArrayType) ReadFrom(r io.Reade
 func (t SlotComponentDataEnchantmentsEnchantmentsArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataEnchantmentsEnchantmentsArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Id.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1065,9 +1037,6 @@ func (t *SlotComponentDataEnchantments) ReadFrom(r io.Reader) (totalBytes int64,
 func (t SlotComponentDataEnchantments) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataEnchantments.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Enchantments.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1118,9 +1087,6 @@ func (t *SlotComponentDataCanPlaceOn) ReadFrom(r io.Reader) (totalBytes int64, e
 func (t SlotComponentDataCanPlaceOn) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataCanPlaceOn.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Predicates.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1327,9 +1293,6 @@ func (t *SlotComponentDataTrim) ReadFrom(r io.Reader) (totalBytes int64, err err
 func (t SlotComponentDataTrim) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataTrim.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Material.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1385,9 +1348,6 @@ func (t *SlotComponentDataBlockStatePropertiesArrayType) ReadFrom(r io.Reader) (
 func (t SlotComponentDataBlockStatePropertiesArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataBlockStatePropertiesArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Name.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1467,9 +1427,6 @@ func (t *SlotComponentDataBlockState) ReadFrom(r io.Reader) (totalBytes int64, e
 func (t SlotComponentDataBlockState) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataBlockState.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Properties.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1532,9 +1489,6 @@ func (t *SlotComponentDataTooltipDisplay) ReadFrom(r io.Reader) (totalBytes int6
 func (t SlotComponentDataTooltipDisplay) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataTooltipDisplay.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.HideTooltip.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1590,9 +1544,6 @@ func (t *SlotComponentDataLodestoneTrackerGlobalPosition) ReadFrom(r io.Reader) 
 func (t SlotComponentDataLodestoneTrackerGlobalPosition) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataLodestoneTrackerGlobalPosition.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Dimension.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1678,9 +1629,6 @@ func (t *SlotComponentDataLodestoneTracker) ReadFrom(r io.Reader) (totalBytes in
 func (t SlotComponentDataLodestoneTracker) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataLodestoneTracker.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.GlobalPosition.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1748,9 +1696,6 @@ func (t *SlotComponentDataFireworks) ReadFrom(r io.Reader) (totalBytes int64, er
 func (t SlotComponentDataFireworks) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataFireworks.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.FlightDuration.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1806,9 +1751,6 @@ func (t *SlotComponentDataBannerPatterns) ReadFrom(r io.Reader) (totalBytes int6
 func (t SlotComponentDataBannerPatterns) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataBannerPatterns.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Layers.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1859,9 +1801,6 @@ func (t *SlotComponentDataPotDecorations) ReadFrom(r io.Reader) (totalBytes int6
 func (t SlotComponentDataPotDecorations) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataPotDecorations.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Decorations.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -2004,9 +1943,6 @@ func (t *SlotComponentDataAttributeModifiersSlotComponentDataAttributeModifiersE
 func (t SlotComponentDataAttributeModifiersSlotComponentDataAttributeModifiersElement) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataAttributeModifiersSlotComponentDataAttributeModifiersElement.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.TypeId.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -2149,9 +2085,6 @@ func (t *SlotComponentDataCustomModelData) ReadFrom(r io.Reader) (totalBytes int
 func (t SlotComponentDataCustomModelData) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataCustomModelData.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Floats.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -2223,9 +2156,6 @@ func (t *SlotComponentDataUseCooldown) ReadFrom(r io.Reader) (totalBytes int64, 
 func (t SlotComponentDataUseCooldown) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataUseCooldown.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Seconds.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -2281,9 +2211,6 @@ func (t *SlotComponentDataWritableBookContent) ReadFrom(r io.Reader) (totalBytes
 func (t SlotComponentDataWritableBookContent) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataWritableBookContent.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Pages.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -2457,9 +2384,6 @@ func (t *SlotComponentDataInstrument) ReadFrom(r io.Reader) (totalBytes int64, e
 func (t SlotComponentDataInstrument) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataInstrument.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.HasHolder.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -2526,9 +2450,6 @@ func (t *SlotComponentDataWeapon) ReadFrom(r io.Reader) (totalBytes int64, err e
 func (t SlotComponentDataWeapon) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataWeapon.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.ItemDamagePerAttack.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -2596,9 +2517,6 @@ func (t *SlotComponentDataFood) ReadFrom(r io.Reader) (totalBytes int64, err err
 func (t SlotComponentDataFood) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataFood.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Nutrition.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -2659,9 +2577,6 @@ func (t *SlotComponentDataCanBreak) ReadFrom(r io.Reader) (totalBytes int64, err
 func (t SlotComponentDataCanBreak) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataCanBreak.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Predicates.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -2736,9 +2651,6 @@ func (t *SlotComponentDataToolRulesArrayType) ReadFrom(r io.Reader) (totalBytes 
 func (t SlotComponentDataToolRulesArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataToolRulesArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Blocks.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -2879,9 +2791,6 @@ func (t *SlotComponentDataTool) ReadFrom(r io.Reader) (totalBytes int64, err err
 func (t SlotComponentDataTool) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataTool.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Rules.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -2965,9 +2874,6 @@ func (t *SlotComponentDataProfilePropertiesArrayType) ReadFrom(r io.Reader) (tot
 func (t SlotComponentDataProfilePropertiesArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataProfilePropertiesArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Name.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -3102,9 +3008,6 @@ func (t *SlotComponentDataProfile) ReadFrom(r io.Reader) (totalBytes int64, err 
 func (t SlotComponentDataProfile) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataProfile.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Name.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -3195,9 +3098,6 @@ func (t *SlotComponentDataBlocksAttacksDamageReductionsArrayType) ReadFrom(r io.
 func (t SlotComponentDataBlocksAttacksDamageReductionsArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataBlocksAttacksDamageReductionsArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.HorizontalBlockingAngle.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -3275,9 +3175,6 @@ func (t *SlotComponentDataBlocksAttacksItemDamage) ReadFrom(r io.Reader) (totalB
 func (t SlotComponentDataBlocksAttacksItemDamage) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataBlocksAttacksItemDamage.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Threshold.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -3506,9 +3403,6 @@ func (t *SlotComponentDataBlocksAttacks) ReadFrom(r io.Reader) (totalBytes int64
 func (t SlotComponentDataBlocksAttacks) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataBlocksAttacks.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.BlockDelaySeconds.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -3712,9 +3606,6 @@ func (t *SlotComponentDataProvidesTrimMaterial) ReadFrom(r io.Reader) (totalByte
 func (t SlotComponentDataProvidesTrimMaterial) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataProvidesTrimMaterial.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.HasHolder.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -3889,9 +3780,6 @@ func (t *SlotComponentDataRepairable) ReadFrom(r io.Reader) (totalBytes int64, e
 func (t SlotComponentDataRepairable) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataRepairable.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Items.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -3942,9 +3830,6 @@ func (t *SlotComponentDataSuspiciousStewEffectsEffectsArrayType) ReadFrom(r io.R
 func (t SlotComponentDataSuspiciousStewEffectsEffectsArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataSuspiciousStewEffectsEffectsArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Effect.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -4024,9 +3909,6 @@ func (t *SlotComponentDataSuspiciousStewEffects) ReadFrom(r io.Reader) (totalByt
 func (t SlotComponentDataSuspiciousStewEffects) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataSuspiciousStewEffects.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Effects.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -4077,9 +3959,6 @@ func (t *SlotComponentDataStoredEnchantmentsEnchantmentsArrayType) ReadFrom(r io
 func (t SlotComponentDataStoredEnchantmentsEnchantmentsArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataStoredEnchantmentsEnchantmentsArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Id.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -4159,9 +4038,6 @@ func (t *SlotComponentDataStoredEnchantments) ReadFrom(r io.Reader) (totalBytes 
 func (t SlotComponentDataStoredEnchantments) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataStoredEnchantments.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Enchantments.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -4212,9 +4088,6 @@ func (t *SlotComponentDataChargedProjectiles) ReadFrom(r io.Reader) (totalBytes 
 func (t SlotComponentDataChargedProjectiles) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataChargedProjectiles.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Projectiles.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -4265,9 +4138,6 @@ func (t *SlotComponentDataBundleContents) ReadFrom(r io.Reader) (totalBytes int6
 func (t SlotComponentDataBundleContents) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataBundleContents.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Contents.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -4372,9 +4242,6 @@ func (t *SlotComponentDataPotionContents) ReadFrom(r io.Reader) (totalBytes int6
 func (t SlotComponentDataPotionContents) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataPotionContents.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.PotionId.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -4440,9 +4307,6 @@ func (t *SlotComponentDataContainer) ReadFrom(r io.Reader) (totalBytes int64, er
 func (t SlotComponentDataContainer) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataContainer.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Contents.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -4577,9 +4441,6 @@ func (t *SlotComponentDataConsumable) ReadFrom(r io.Reader) (totalBytes int64, e
 func (t SlotComponentDataConsumable) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataConsumable.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.ConsumeSeconds.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -4662,9 +4523,6 @@ func (t *SlotComponentDataBeesBeesArrayType) ReadFrom(r io.Reader) (totalBytes i
 func (t SlotComponentDataBeesBeesArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataBeesBeesArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.NbtData.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -4757,9 +4615,6 @@ func (t *SlotComponentDataBees) ReadFrom(r io.Reader) (totalBytes int64, err err
 func (t SlotComponentDataBees) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponentDataBees.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Bees.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -7784,9 +7639,6 @@ func (t *SlotComponent) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t SlotComponent) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotComponent.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Type.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -7931,9 +7783,6 @@ func (t *BannerPatternLayer) ReadFrom(r io.Reader) (totalBytes int64, err error)
 func (t BannerPatternLayer) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[BannerPatternLayer.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Pattern.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -8001,9 +7850,6 @@ func (t *Vec3i16) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t Vec3i16) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[Vec3i16.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.X.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -8168,9 +8014,6 @@ func (t *GameProfilePropertiesArrayType) ReadFrom(r io.Reader) (totalBytes int64
 func (t GameProfilePropertiesArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[GameProfilePropertiesArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Name.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -8281,9 +8124,6 @@ func (t *GameProfile) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t GameProfile) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[GameProfile.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Name.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -8363,9 +8203,6 @@ func (t *ParticleDataDust) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t ParticleDataDust) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ParticleDataDust.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Red.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -8491,9 +8328,6 @@ func (t *ParticleDataDustColorTransition) ReadFrom(r io.Reader) (totalBytes int6
 func (t ParticleDataDustColorTransition) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ParticleDataDustColorTransition.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.FromRed.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -8574,9 +8408,6 @@ func (t *ParticleDataVibrationPositionEntity) ReadFrom(r io.Reader) (totalBytes 
 func (t ParticleDataVibrationPositionEntity) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ParticleDataVibrationPositionEntity.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.EntityId.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -8725,9 +8556,6 @@ func (t *ParticleDataVibration) ReadFrom(r io.Reader) (totalBytes int64, err err
 func (t ParticleDataVibration) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ParticleDataVibration.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.PositionType.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -8799,9 +8627,6 @@ func (t *ParticleDataTrail) ReadFrom(r io.Reader) (totalBytes int64, err error) 
 func (t ParticleDataTrail) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ParticleDataTrail.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Target.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -9488,9 +9313,6 @@ func (t *Particle) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t Particle) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[Particle.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Type.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -9602,9 +9424,6 @@ func (t *PreviousMessagesPreviousMessagesElement) ReadFrom(r io.Reader) (totalBy
 func (t PreviousMessagesPreviousMessagesElement) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[PreviousMessagesPreviousMessagesElement.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Id.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -9671,9 +9490,6 @@ func (t *UntrustedSlotComponent) ReadFrom(r io.Reader) (totalBytes int64, err er
 func (t UntrustedSlotComponent) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[UntrustedSlotComponent.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Type.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -9729,9 +9545,6 @@ func (t *PackedChunkPos) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t PackedChunkPos) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[PackedChunkPos.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Z.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -9799,9 +9612,6 @@ func (t *DataComponentMatchers) ReadFrom(r io.Reader) (totalBytes int64, err err
 func (t DataComponentMatchers) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[DataComponentMatchers.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.ExactMatchers.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -9869,9 +9679,6 @@ func (t *Vec3i) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t Vec3i) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[Vec3i.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.X.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -9964,9 +9771,6 @@ func (t *ChatSessionDataPublicKey) ReadFrom(r io.Reader) (totalBytes int64, err 
 func (t ChatSessionDataPublicKey) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ChatSessionDataPublicKey.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.ExpireTime.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -10079,9 +9883,6 @@ func (t *ChatSessionData) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t ChatSessionData) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ChatSessionData.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Uuid.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -10270,9 +10071,6 @@ func (t *Vec4f) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t Vec4f) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[Vec4f.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.X.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -10326,9 +10124,6 @@ func (t *UntrustedSlotUnnamedType0001DefaultRemoveComponentsArrayType) ReadFrom(
 func (t UntrustedSlotUnnamedType0001DefaultRemoveComponentsArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[UntrustedSlotUnnamedType0001DefaultRemoveComponentsArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Type.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -10467,9 +10262,6 @@ func (t *UntrustedSlotUnnamedType0001Default) ReadFrom(r io.Reader) (totalBytes 
 func (t UntrustedSlotUnnamedType0001Default) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[UntrustedSlotUnnamedType0001Default.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.ItemId.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -10674,9 +10466,6 @@ func (t *UntrustedSlot) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t UntrustedSlot) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[UntrustedSlot.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.ItemCount.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -10743,9 +10532,6 @@ func (t *Vec2f) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t Vec2f) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[Vec2f.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.X.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -10813,9 +10599,6 @@ func (t *Vec3f64) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t Vec3f64) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[Vec3f64.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.X.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -10876,9 +10659,6 @@ func (t *HashedSlotComponentsArrayType) ReadFrom(r io.Reader) (totalBytes int64,
 func (t HashedSlotComponentsArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[HashedSlotComponentsArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Type.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -10922,9 +10702,6 @@ func (t *HashedSlotRemoveComponentsArrayType) ReadFrom(r io.Reader) (totalBytes 
 func (t HashedSlotRemoveComponentsArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[HashedSlotRemoveComponentsArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Type.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -11063,9 +10840,6 @@ func (t *HashedSlot) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t HashedSlot) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[HashedSlot.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.ItemId.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -11262,9 +11036,6 @@ func (t *ChunkBlockEntity) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t ChunkBlockEntity) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ChunkBlockEntity.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.UnnamedType0001.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -11318,9 +11089,6 @@ func (t *SlotUnnamedType0001DefaultRemoveComponentsArrayType) ReadFrom(r io.Read
 func (t SlotUnnamedType0001DefaultRemoveComponentsArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotUnnamedType0001DefaultRemoveComponentsArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Type.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -11459,9 +11227,6 @@ func (t *SlotUnnamedType0001Default) ReadFrom(r io.Reader) (totalBytes int64, er
 func (t SlotUnnamedType0001Default) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotUnnamedType0001Default.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.ItemId.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -11655,9 +11420,6 @@ func (t *Slot) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t Slot) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[Slot.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.ItemCount.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

@@ -8,7 +8,6 @@ import (
 	"github.com/reallyoldfogie/mc-protocol-go/data/1.21.9/basetypes"
 	"github.com/reallyoldfogie/mc-protocol-go/models"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -615,9 +614,6 @@ func (t *MapChunk) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t MapChunk) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[MapChunk.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.X.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

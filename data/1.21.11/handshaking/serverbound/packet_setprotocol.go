@@ -6,7 +6,6 @@ import (
 	pk "github.com/Tnze/go-mc/net/packet"
 	"github.com/pkg/errors"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -207,9 +206,6 @@ func (t *SetProtocol) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t SetProtocol) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SetProtocol.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.ProtocolVersion.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

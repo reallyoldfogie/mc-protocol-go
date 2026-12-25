@@ -6,7 +6,6 @@ import (
 	pk "github.com/Tnze/go-mc/net/packet"
 	"github.com/pkg/errors"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -143,9 +142,6 @@ func (t *ScoreboardDisplayObjective) ReadFrom(r io.Reader) (totalBytes int64, er
 func (t ScoreboardDisplayObjective) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ScoreboardDisplayObjective.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Position.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

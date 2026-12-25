@@ -7,7 +7,6 @@ import (
 	"github.com/pkg/errors"
 	"github.com/reallyoldfogie/mc-protocol-go/models"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -432,9 +431,6 @@ func (t *UpdateLight) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t UpdateLight) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[UpdateLight.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.ChunkX.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

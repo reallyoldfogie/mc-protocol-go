@@ -7,7 +7,6 @@ import (
 	"github.com/pkg/errors"
 	"github.com/reallyoldfogie/mc-protocol-go/data/1.21.1/basetypes"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -208,9 +207,6 @@ func (t *BlockDig) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t BlockDig) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[BlockDig.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Status.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

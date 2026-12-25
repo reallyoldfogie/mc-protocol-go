@@ -8,7 +8,6 @@ import (
 	"github.com/reallyoldfogie/mc-protocol-go/data/1.21.10/basetypes"
 	"github.com/reallyoldfogie/mc-protocol-go/models"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -145,9 +144,6 @@ func (t *CraftRecipeResponse) ReadFrom(r io.Reader) (totalBytes int64, err error
 func (t CraftRecipeResponse) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[CraftRecipeResponse.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.WindowId.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -535,9 +531,6 @@ func (t *RecipeDisplay) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t RecipeDisplay) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[RecipeDisplay.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Type.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

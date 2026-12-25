@@ -7,7 +7,6 @@ import (
 	"github.com/reallyoldfogie/mc-protocol-go/data/1.21.11/basetypes"
 	"github.com/reallyoldfogie/mc-protocol-go/models"
 	"io"
-	"log"
 )
 
 // MovementFlags provides named accessors over a bitflag field.
@@ -94,9 +93,6 @@ func (t *WindowClickChangedSlotsArrayType) ReadFrom(r io.Reader) (totalBytes int
 func (t WindowClickChangedSlotsArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[WindowClickChangedSlotsArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Location.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -170,9 +166,6 @@ func (t *ChatCommandSignedArgumentSignaturesArrayType) ReadFrom(r io.Reader) (to
 func (t ChatCommandSignedArgumentSignaturesArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ChatCommandSignedArgumentSignaturesArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.ArgumentName.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

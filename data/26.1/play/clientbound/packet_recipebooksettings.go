@@ -6,7 +6,6 @@ import (
 	pk "github.com/Tnze/go-mc/net/packet"
 	"github.com/pkg/errors"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -207,9 +206,6 @@ func (t *RecipeBookSettings) ReadFrom(r io.Reader) (totalBytes int64, err error)
 func (t RecipeBookSettings) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[RecipeBookSettings.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Crafting.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -275,9 +271,6 @@ func (t *RecipeBookSetting) ReadFrom(r io.Reader) (totalBytes int64, err error) 
 func (t RecipeBookSetting) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[RecipeBookSetting.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Open.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

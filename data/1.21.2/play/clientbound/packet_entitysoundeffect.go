@@ -7,7 +7,6 @@ import (
 	"github.com/pkg/errors"
 	"github.com/reallyoldfogie/mc-protocol-go/data/1.21.2/basetypes"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -272,9 +271,6 @@ func (t *EntitySoundEffect) ReadFrom(r io.Reader) (totalBytes int64, err error) 
 func (t EntitySoundEffect) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[EntitySoundEffect.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Sound.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

@@ -6,7 +6,6 @@ import (
 	"github.com/pkg/errors"
 	"github.com/reallyoldfogie/mc-protocol-go/models"
 	"io"
-	"log"
 )
 
 type SuccessPropertiesArrayTypeSignature = models.Option[pk.String]
@@ -71,9 +70,6 @@ func (t *SuccessPropertiesArrayType) ReadFrom(r io.Reader) (totalBytes int64, er
 func (t SuccessPropertiesArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SuccessPropertiesArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Name.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

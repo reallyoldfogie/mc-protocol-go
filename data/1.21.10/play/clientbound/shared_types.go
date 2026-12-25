@@ -8,7 +8,6 @@ import (
 	"github.com/reallyoldfogie/mc-protocol-go/data/1.21.10/basetypes"
 	"github.com/reallyoldfogie/mc-protocol-go/models"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -177,9 +176,6 @@ func (t *SpawnInfo) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t SpawnInfo) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SpawnInfo.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Dimension.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -427,9 +423,6 @@ func (t *SlotDisplayDataSmithingTrim) ReadFrom(r io.Reader) (totalBytes int64, e
 func (t SlotDisplayDataSmithingTrim) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotDisplayDataSmithingTrim.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Base.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -490,9 +483,6 @@ func (t *SlotDisplayDataWithRemainder) ReadFrom(r io.Reader) (totalBytes int64, 
 func (t SlotDisplayDataWithRemainder) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotDisplayDataWithRemainder.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Input.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -766,9 +756,6 @@ func (t *SlotDisplay) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t SlotDisplay) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SlotDisplay.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Type.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -851,9 +838,6 @@ func (t *StatisticsEntriesArrayType) ReadFrom(r io.Reader) (totalBytes int64, er
 func (t StatisticsEntriesArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[StatisticsEntriesArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.CategoryId.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1016,9 +1000,6 @@ func (t *RecipeBookAddEntriesArrayTypeRecipe) ReadFrom(r io.Reader) (totalBytes 
 func (t RecipeBookAddEntriesArrayTypeRecipe) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[RecipeBookAddEntriesArrayTypeRecipe.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.DisplayId.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1247,9 +1228,6 @@ func (t *RecipeBookAddEntriesArrayType) ReadFrom(r io.Reader) (totalBytes int64,
 func (t RecipeBookAddEntriesArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[RecipeBookAddEntriesArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Recipe.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1349,9 +1327,6 @@ func (t *MapIconsMapIconsElement) ReadFrom(r io.Reader) (totalBytes int64, err e
 func (t MapIconsMapIconsElement) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[MapIconsMapIconsElement.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Type.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1422,9 +1397,6 @@ func (t *ChatTypes) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t ChatTypes) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ChatTypes.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Chat.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1518,9 +1490,6 @@ func (t *MoveMinecartStepsArrayType) ReadFrom(r io.Reader) (totalBytes int64, er
 func (t MoveMinecartStepsArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[MoveMinecartStepsArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Position.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -2491,9 +2460,6 @@ func (t *AdvancementsAdvancementMappingArrayTypeValueDisplayData) ReadFrom(r io.
 func (t AdvancementsAdvancementMappingArrayTypeValueDisplayData) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[AdvancementsAdvancementMappingArrayTypeValueDisplayData.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Title.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -2790,9 +2756,6 @@ func (t *AdvancementsAdvancementMappingArrayTypeValue) ReadFrom(r io.Reader) (to
 func (t AdvancementsAdvancementMappingArrayTypeValue) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[AdvancementsAdvancementMappingArrayTypeValue.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.ParentId.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -3072,9 +3035,6 @@ func (t *AdvancementsAdvancementMappingArrayType) ReadFrom(r io.Reader) (totalBy
 func (t AdvancementsAdvancementMappingArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[AdvancementsAdvancementMappingArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Key.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -3138,9 +3098,6 @@ func (t *AdvancementsProgressMappingArrayTypeValueArrayType) ReadFrom(r io.Reade
 func (t AdvancementsProgressMappingArrayTypeValueArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[AdvancementsProgressMappingArrayTypeValueArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.CriterionIdentifier.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -3238,9 +3195,6 @@ func (t *AdvancementsProgressMappingArrayType) ReadFrom(r io.Reader) (totalBytes
 func (t AdvancementsProgressMappingArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[AdvancementsProgressMappingArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Key.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -3296,9 +3250,6 @@ func (t *ExplosionParticleEntry) ReadFrom(r io.Reader) (totalBytes int64, err er
 func (t ExplosionParticleEntry) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ExplosionParticleEntry.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Data.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -3392,9 +3343,6 @@ func (t *MapChunkHeightmapsArrayType) ReadFrom(r io.Reader) (totalBytes int64, e
 func (t MapChunkHeightmapsArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[MapChunkHeightmapsArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Type.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -3466,9 +3414,6 @@ func (t *TradeListTradesArrayTypeInputItem1) ReadFrom(r io.Reader) (totalBytes i
 func (t TradeListTradesArrayTypeInputItem1) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[TradeListTradesArrayTypeInputItem1.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.ItemId.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -3541,9 +3486,6 @@ func (t *TradeListTradesArrayTypeInputItem2) ReadFrom(r io.Reader) (totalBytes i
 func (t TradeListTradesArrayTypeInputItem2) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[TradeListTradesArrayTypeInputItem2.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.ItemId.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -3770,9 +3712,6 @@ func (t *TradeListTradesArrayType) ReadFrom(r io.Reader) (totalBytes int64, err 
 func (t TradeListTradesArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[TradeListTradesArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.InputItem1.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -3920,9 +3859,6 @@ func (t *RecipeDisplayDataFurnace) ReadFrom(r io.Reader) (totalBytes int64, err 
 func (t RecipeDisplayDataFurnace) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[RecipeDisplayDataFurnace.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Ingredient.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -4010,9 +3946,6 @@ func (t *RecipeDisplayDataStonecutter) ReadFrom(r io.Reader) (totalBytes int64, 
 func (t RecipeDisplayDataStonecutter) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[RecipeDisplayDataStonecutter.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Ingredient.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -4109,9 +4042,6 @@ func (t *RecipeDisplayDataSmithing) ReadFrom(r io.Reader) (totalBytes int64, err
 func (t RecipeDisplayDataSmithing) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[RecipeDisplayDataSmithing.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Template.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -4206,9 +4136,6 @@ func (t *RecipeDisplayDataCraftingShapeless) ReadFrom(r io.Reader) (totalBytes i
 func (t RecipeDisplayDataCraftingShapeless) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[RecipeDisplayDataCraftingShapeless.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Ingredients.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -4317,9 +4244,6 @@ func (t *RecipeDisplayDataCraftingShaped) ReadFrom(r io.Reader) (totalBytes int6
 func (t RecipeDisplayDataCraftingShaped) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[RecipeDisplayDataCraftingShaped.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Width.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -4404,9 +4328,6 @@ func (t *EntityUpdateAttributesPropertiesArrayTypeModifiersArrayType) ReadFrom(r
 func (t EntityUpdateAttributesPropertiesArrayTypeModifiersArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[EntityUpdateAttributesPropertiesArrayTypeModifiersArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Uuid.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -4599,9 +4520,6 @@ func (t *EntityUpdateAttributesPropertiesArrayType) ReadFrom(r io.Reader) (total
 func (t EntityUpdateAttributesPropertiesArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[EntityUpdateAttributesPropertiesArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Key.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -4652,9 +4570,6 @@ func (t *TrackedWaypointWaypointUnnamedType0001False) ReadFrom(r io.Reader) (tot
 func (t TrackedWaypointWaypointUnnamedType0001False) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[TrackedWaypointWaypointUnnamedType0001False.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Id.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -4693,9 +4608,6 @@ func (t *TrackedWaypointWaypointUnnamedType0001True) ReadFrom(r io.Reader) (tota
 func (t TrackedWaypointWaypointUnnamedType0001True) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[TrackedWaypointWaypointUnnamedType0001True.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Uuid.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -4758,9 +4670,6 @@ func (t *TrackedWaypointWaypointIconColor) ReadFrom(r io.Reader) (totalBytes int
 func (t TrackedWaypointWaypointIconColor) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[TrackedWaypointWaypointIconColor.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Red.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -4859,9 +4768,6 @@ func (t *TrackedWaypointWaypointIcon) ReadFrom(r io.Reader) (totalBytes int64, e
 func (t TrackedWaypointWaypointIcon) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[TrackedWaypointWaypointIcon.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Style.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -4917,9 +4823,6 @@ func (t *TrackedWaypointWaypointDataChunk) ReadFrom(r io.Reader) (totalBytes int
 func (t TrackedWaypointWaypointDataChunk) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[TrackedWaypointWaypointDataChunk.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.ChunkX.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -5001,9 +4904,6 @@ func (t *ChatType) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t ChatType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ChatType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.TranslationKey.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -5076,9 +4976,6 @@ func (t *ExplosionParticleInfo) ReadFrom(r io.Reader) (totalBytes int64, err err
 func (t ExplosionParticleInfo) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ExplosionParticleInfo.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Particle.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -5139,9 +5036,6 @@ func (t *ChunkBiomesBiomesArrayType) ReadFrom(r io.Reader) (totalBytes int64, er
 func (t ChunkBiomesBiomesArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ChunkBiomesBiomesArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Position.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -5197,9 +5091,6 @@ func (t *TagsTagsArrayType) ReadFrom(r io.Reader) (totalBytes int64, err error) 
 func (t TagsTagsArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[TagsTagsArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.TagType.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -5267,9 +5158,6 @@ func (t *TabCompleteMatchesArrayType) ReadFrom(r io.Reader) (totalBytes int64, e
 func (t TabCompleteMatchesArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[TabCompleteMatchesArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Match.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -5337,9 +5225,6 @@ func (t *DeclareRecipesRecipesArrayType) ReadFrom(r io.Reader) (totalBytes int64
 func (t DeclareRecipesRecipesArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[DeclareRecipesRecipesArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Name.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -5395,9 +5280,6 @@ func (t *DeclareRecipesStoneCutterRecipesArrayType) ReadFrom(r io.Reader) (total
 func (t DeclareRecipesStoneCutterRecipesArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[DeclareRecipesStoneCutterRecipesArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Input.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

@@ -6,7 +6,6 @@ import (
 	pk "github.com/Tnze/go-mc/net/packet"
 	"github.com/pkg/errors"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -133,9 +132,6 @@ func (t *ChangeGamemode) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t ChangeGamemode) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ChangeGamemode.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Mode.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

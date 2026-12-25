@@ -7,7 +7,6 @@ import (
 	"github.com/pkg/errors"
 	"github.com/reallyoldfogie/mc-protocol-go/models"
 	"io"
-	"log"
 )
 
 type ItemFireworkExplosionShape struct {
@@ -175,9 +174,6 @@ func (t *ItemFireworkExplosion) ReadFrom(r io.Reader) (totalBytes int64, err err
 func (t ItemFireworkExplosion) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ItemFireworkExplosion.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Shape.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -304,9 +300,6 @@ func (t *ItemEffectDetail) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t ItemEffectDetail) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ItemEffectDetail.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Amplifier.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -390,9 +383,6 @@ func (t *ItemBookPage) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t ItemBookPage) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ItemBookPage.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Content.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -456,9 +446,6 @@ func (t *ItemSoundEvent) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t ItemSoundEvent) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ItemSoundEvent.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.SoundName.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -514,9 +501,6 @@ func (t *ItemPotionEffect) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t ItemPotionEffect) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ItemPotionEffect.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Id.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -720,9 +704,6 @@ func (t *ItemBlockPredicate) ReadFrom(r io.Reader) (totalBytes int64, err error)
 func (t ItemBlockPredicate) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ItemBlockPredicate.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.BlockSet.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -843,9 +824,6 @@ func (t *ItemWrittenBookPage) ReadFrom(r io.Reader) (totalBytes int64, err error
 func (t ItemWrittenBookPage) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ItemWrittenBookPage.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Content.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -889,9 +867,6 @@ func (t *ItemBlockPropertyValueTrue) ReadFrom(r io.Reader) (totalBytes int64, er
 func (t ItemBlockPropertyValueTrue) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ItemBlockPropertyValueTrue.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.ExactValue.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -942,9 +917,6 @@ func (t *ItemBlockPropertyValueFalse) ReadFrom(r io.Reader) (totalBytes int64, e
 func (t ItemBlockPropertyValueFalse) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ItemBlockPropertyValueFalse.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.MinValue.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1097,9 +1069,6 @@ func (t *ItemBlockProperty) ReadFrom(r io.Reader) (totalBytes int64, err error) 
 func (t ItemBlockProperty) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ItemBlockProperty.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Name.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

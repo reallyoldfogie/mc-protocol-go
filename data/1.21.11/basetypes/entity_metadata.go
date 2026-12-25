@@ -8,7 +8,6 @@ import (
 	"github.com/pkg/errors"
 	"github.com/reallyoldfogie/mc-protocol-go/models"
 	"io"
-	"log"
 )
 
 type EntityMetadataPaintingVariantTitle = models.Option[models.AnonymousNBT]
@@ -105,9 +104,6 @@ func (t *EntityMetadataPaintingVariant) ReadFrom(r io.Reader) (totalBytes int64,
 func (t EntityMetadataPaintingVariant) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[EntityMetadataPaintingVariant.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Width.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -333,9 +329,6 @@ func (t *EntityMetadataEntryValueRotations) ReadFrom(r io.Reader) (totalBytes in
 func (t EntityMetadataEntryValueRotations) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[EntityMetadataEntryValueRotations.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Pitch.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -446,9 +439,6 @@ func (t *EntityMetadataEntryValueVillagerData) ReadFrom(r io.Reader) (totalBytes
 func (t EntityMetadataEntryValueVillagerData) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[EntityMetadataEntryValueVillagerData.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.VillagerType.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1219,9 +1209,6 @@ func (t *EntityMetadataEntry) ReadFrom(r io.Reader) (totalBytes int64, err error
 func (t EntityMetadataEntry) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[EntityMetadataEntry.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Key.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

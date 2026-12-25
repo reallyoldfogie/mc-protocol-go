@@ -7,7 +7,6 @@ import (
 	"github.com/pkg/errors"
 	"github.com/reallyoldfogie/mc-protocol-go/models"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -40,9 +39,6 @@ func (t *ItemBlockPropertyValueTrue) ReadFrom(r io.Reader) (totalBytes int64, er
 func (t ItemBlockPropertyValueTrue) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ItemBlockPropertyValueTrue.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.ExactValue.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -93,9 +89,6 @@ func (t *ItemBlockPropertyValueFalse) ReadFrom(r io.Reader) (totalBytes int64, e
 func (t ItemBlockPropertyValueFalse) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ItemBlockPropertyValueFalse.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.MinValue.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -248,9 +241,6 @@ func (t *ItemBlockProperty) ReadFrom(r io.Reader) (totalBytes int64, err error) 
 func (t ItemBlockProperty) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ItemBlockProperty.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Name.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -330,9 +320,6 @@ func (t *ItemBookPage) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t ItemBookPage) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ItemBookPage.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Content.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -536,9 +523,6 @@ func (t *ItemBlockPredicate) ReadFrom(r io.Reader) (totalBytes int64, err error)
 func (t ItemBlockPredicate) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ItemBlockPredicate.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.BlockSet.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -599,9 +583,6 @@ func (t *ItemWrittenBookPage) ReadFrom(r io.Reader) (totalBytes int64, err error
 func (t ItemWrittenBookPage) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ItemWrittenBookPage.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Content.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -665,9 +646,6 @@ func (t *ItemSoundEvent) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t ItemSoundEvent) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ItemSoundEvent.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.SoundName.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -846,9 +824,6 @@ func (t *ItemFireworkExplosion) ReadFrom(r io.Reader) (totalBytes int64, err err
 func (t ItemFireworkExplosion) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ItemFireworkExplosion.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Shape.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -919,9 +894,6 @@ func (t *ItemPotionEffect) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t ItemPotionEffect) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ItemPotionEffect.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Id.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1064,9 +1036,6 @@ func (t *ItemConsumeEffectUnnamedType0001PlaySound) ReadFrom(r io.Reader) (total
 func (t ItemConsumeEffectUnnamedType0001PlaySound) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ItemConsumeEffectUnnamedType0001PlaySound.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Sound.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1129,9 +1098,6 @@ func (t *ItemConsumeEffectUnnamedType0001ApplyEffects) ReadFrom(r io.Reader) (to
 func (t ItemConsumeEffectUnnamedType0001ApplyEffects) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ItemConsumeEffectUnnamedType0001ApplyEffects.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Effects.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1175,9 +1141,6 @@ func (t *ItemConsumeEffectUnnamedType0001RemoveEffects) ReadFrom(r io.Reader) (t
 func (t ItemConsumeEffectUnnamedType0001RemoveEffects) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ItemConsumeEffectUnnamedType0001RemoveEffects.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Effects.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1216,9 +1179,6 @@ func (t *ItemConsumeEffectUnnamedType0001TeleportRandomly) ReadFrom(r io.Reader)
 func (t ItemConsumeEffectUnnamedType0001TeleportRandomly) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ItemConsumeEffectUnnamedType0001TeleportRandomly.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Diameter.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1446,9 +1406,6 @@ func (t *ItemConsumeEffect) ReadFrom(r io.Reader) (totalBytes int64, err error) 
 func (t ItemConsumeEffect) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ItemConsumeEffect.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Type.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1571,9 +1528,6 @@ func (t *ItemEffectDetail) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t ItemEffectDetail) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[ItemEffectDetail.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Amplifier.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

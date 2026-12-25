@@ -8,7 +8,6 @@ import (
 	"github.com/reallyoldfogie/mc-protocol-go/data/1.21.11/basetypes"
 	"github.com/reallyoldfogie/mc-protocol-go/models"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -391,9 +390,6 @@ func (t *TrackedWaypoint) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t TrackedWaypoint) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[TrackedWaypoint.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Operation.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -719,9 +715,6 @@ func (t *TrackedWaypointWaypoint) ReadFrom(r io.Reader) (totalBytes int64, err e
 func (t TrackedWaypointWaypoint) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[TrackedWaypointWaypoint.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.HasUUID.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

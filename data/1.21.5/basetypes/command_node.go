@@ -7,7 +7,6 @@ import (
 	"github.com/pkg/errors"
 	"github.com/reallyoldfogie/mc-protocol-go/models"
 	"io"
-	"log"
 )
 
 type CommandNodeFlags struct {
@@ -155,9 +154,6 @@ func (t *CommandNodeExtraNodeData1) ReadFrom(r io.Reader) (totalBytes int64, err
 func (t CommandNodeExtraNodeData1) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[CommandNodeExtraNodeData1.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Name.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -285,9 +281,6 @@ func (t *CommandNodeExtraNodeData2PropertiesMinecraftResource) ReadFrom(r io.Rea
 func (t CommandNodeExtraNodeData2PropertiesMinecraftResource) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[CommandNodeExtraNodeData2PropertiesMinecraftResource.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Registry.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -550,9 +543,6 @@ func (t *CommandNodeExtraNodeData2PropertiesBrigadierFloat) ReadFrom(r io.Reader
 func (t CommandNodeExtraNodeData2PropertiesBrigadierFloat) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[CommandNodeExtraNodeData2PropertiesBrigadierFloat.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Flags.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -623,9 +613,6 @@ func (t *CommandNodeExtraNodeData2PropertiesMinecraftResourceOrTagKey) ReadFrom(
 func (t CommandNodeExtraNodeData2PropertiesMinecraftResourceOrTagKey) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[CommandNodeExtraNodeData2PropertiesMinecraftResourceOrTagKey.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Registry.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -664,9 +651,6 @@ func (t *CommandNodeExtraNodeData2PropertiesMinecraftResourceKey) ReadFrom(r io.
 func (t CommandNodeExtraNodeData2PropertiesMinecraftResourceKey) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[CommandNodeExtraNodeData2PropertiesMinecraftResourceKey.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Registry.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -929,9 +913,6 @@ func (t *CommandNodeExtraNodeData2PropertiesBrigadierDouble) ReadFrom(r io.Reade
 func (t CommandNodeExtraNodeData2PropertiesBrigadierDouble) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[CommandNodeExtraNodeData2PropertiesBrigadierDouble.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Flags.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1002,9 +983,6 @@ func (t *CommandNodeExtraNodeData2PropertiesMinecraftTime) ReadFrom(r io.Reader)
 func (t CommandNodeExtraNodeData2PropertiesMinecraftTime) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[CommandNodeExtraNodeData2PropertiesMinecraftTime.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Min.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1346,9 +1324,6 @@ func (t *CommandNodeExtraNodeData2PropertiesBrigadierLong) ReadFrom(r io.Reader)
 func (t CommandNodeExtraNodeData2PropertiesBrigadierLong) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[CommandNodeExtraNodeData2PropertiesBrigadierLong.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Flags.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1419,9 +1394,6 @@ func (t *CommandNodeExtraNodeData2PropertiesMinecraftResourceOrTag) ReadFrom(r i
 func (t CommandNodeExtraNodeData2PropertiesMinecraftResourceOrTag) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[CommandNodeExtraNodeData2PropertiesMinecraftResourceOrTag.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Registry.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1684,9 +1656,6 @@ func (t *CommandNodeExtraNodeData2PropertiesBrigadierInteger) ReadFrom(r io.Read
 func (t CommandNodeExtraNodeData2PropertiesBrigadierInteger) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[CommandNodeExtraNodeData2PropertiesBrigadierInteger.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Flags.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -1757,9 +1726,6 @@ func (t *CommandNodeExtraNodeData2PropertiesMinecraftResourceSelector) ReadFrom(
 func (t CommandNodeExtraNodeData2PropertiesMinecraftResourceSelector) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[CommandNodeExtraNodeData2PropertiesMinecraftResourceSelector.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Registry.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -4997,9 +4963,6 @@ func (t *CommandNode) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t CommandNode) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[CommandNode.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Flags.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

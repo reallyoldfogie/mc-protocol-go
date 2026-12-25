@@ -6,7 +6,6 @@ import (
 	pk "github.com/Tnze/go-mc/net/packet"
 	"github.com/pkg/errors"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -399,9 +398,6 @@ func (t *SyncEntityPosition) ReadFrom(r io.Reader) (totalBytes int64, err error)
 func (t SyncEntityPosition) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SyncEntityPosition.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.EntityId.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

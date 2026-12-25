@@ -8,7 +8,6 @@ import (
 	"github.com/reallyoldfogie/mc-protocol-go/data/1.21.7/basetypes"
 	"github.com/reallyoldfogie/mc-protocol-go/models"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -353,9 +352,6 @@ func (t *WindowClick) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t WindowClick) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[WindowClick.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.WindowId.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

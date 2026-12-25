@@ -7,6 +7,7 @@ import (
 	"go/format"
 	"os"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strings"
 	"text/template"
@@ -1179,7 +1180,7 @@ func generateSingleTypesFile(basePath, version, packageName, fileName string, in
 		if strings.Contains(typeDefsOutput, "io.") {
 			imports = append(imports, `"io"`)
 		}
-		if strings.Contains(typeDefsOutput, "log.") {
+		if usesLogPackage(typeDefsOutput) {
 			imports = append(imports, `"log"`)
 		}
 		if strings.Contains(typeDefsOutput, "bytes.") {
@@ -1213,7 +1214,7 @@ func generateSingleTypesFile(basePath, version, packageName, fileName string, in
 		if strings.Contains(typeDefsOutput, "io.") {
 			imports = append(imports, `"io"`)
 		}
-		if strings.Contains(typeDefsOutput, "log.") {
+		if usesLogPackage(typeDefsOutput) {
 			imports = append(imports, `"log"`)
 		}
 		if strings.Contains(typeDefsOutput, "bytes.") {
@@ -1734,10 +1735,6 @@ func (t {{$container.Name}}) WriteTo(w io.Writer) (totalBytes int64, err error) 
 	{{- if $container.Fields}}
 	{{- if hasFieldMethods $container}}
 	var bytesWritten int64
-
-	defer func() {
-		log.Printf("[{{$container.Name}}.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 
 	{{- range $container.Fields}}
 	{{- if isSwitch .}}
@@ -5980,3 +5977,9 @@ func enrichPacketDataWithAltNames(packetData *inversePacketParse, packetsJsonPat
 
 	return nil
 }
+
+// logPackageUse matches a reference to the log package, not identifiers
+// that merely end in "log" (ShowDialog's "dialog.").
+var logPackageUse = regexp.MustCompile(`(^|[^A-Za-z0-9_])log\.`)
+
+func usesLogPackage(code string) bool { return logPackageUse.MatchString(code) }

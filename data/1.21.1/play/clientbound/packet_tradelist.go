@@ -8,7 +8,6 @@ import (
 	"github.com/reallyoldfogie/mc-protocol-go/data/1.21.1/basetypes"
 	"github.com/reallyoldfogie/mc-protocol-go/models"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -483,9 +482,6 @@ func (t *TradeList) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t TradeList) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[TradeList.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.WindowId.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

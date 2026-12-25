@@ -6,7 +6,6 @@ import (
 	pk "github.com/Tnze/go-mc/net/packet"
 	"github.com/pkg/errors"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -111,9 +110,6 @@ func (t *DisplayedRecipe) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t DisplayedRecipe) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[DisplayedRecipe.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.RecipeId.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

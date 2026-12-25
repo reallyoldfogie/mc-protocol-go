@@ -7,7 +7,6 @@ import (
 	"github.com/pkg/errors"
 	"github.com/reallyoldfogie/mc-protocol-go/data/26.1/basetypes"
 	"io"
-	"log"
 )
 
 // Protodef: "RespawnData"
@@ -159,9 +158,6 @@ func (t *SpawnPosition) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t SpawnPosition) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[SpawnPosition.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.GlobalPos.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

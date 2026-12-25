@@ -8,7 +8,6 @@ import (
 	"github.com/reallyoldfogie/mc-protocol-go/data/26.1/basetypes"
 	"github.com/reallyoldfogie/mc-protocol-go/models"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -125,9 +124,6 @@ func (t *DebugSubscriptionRequest) ReadFrom(r io.Reader) (totalBytes int64, err 
 func (t DebugSubscriptionRequest) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[DebugSubscriptionRequest.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Subscriptions.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

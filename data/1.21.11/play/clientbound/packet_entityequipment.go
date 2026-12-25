@@ -8,7 +8,6 @@ import (
 	"github.com/reallyoldfogie/mc-protocol-go/data/1.21.11/basetypes"
 	"github.com/reallyoldfogie/mc-protocol-go/models"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -179,9 +178,6 @@ func (t *EntityEquipment) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t EntityEquipment) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[EntityEquipment.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.EntityId.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -237,9 +233,6 @@ func (t *EntityEquipmentEquipmentsEntry) ReadFrom(r io.Reader) (totalBytes int64
 func (t EntityEquipmentEquipmentsEntry) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[EntityEquipmentEquipmentsEntry.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Slot.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

@@ -7,7 +7,6 @@ import (
 	"github.com/reallyoldfogie/mc-protocol-go/data/1.21.4/basetypes"
 	"github.com/reallyoldfogie/mc-protocol-go/models"
 	"io"
-	"log"
 )
 
 type RegistryDataEntriesArrayTypeValue = models.Option[models.AnonymousNBT]
@@ -60,9 +59,6 @@ func (t *RegistryDataEntriesArrayType) ReadFrom(r io.Reader) (totalBytes int64, 
 func (t RegistryDataEntriesArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[RegistryDataEntriesArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Key.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
@@ -118,9 +114,6 @@ func (t *TagsTagsArrayType) ReadFrom(r io.Reader) (totalBytes int64, err error) 
 func (t TagsTagsArrayType) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[TagsTagsArrayType.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.TagType.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

@@ -7,7 +7,6 @@ import (
 	"github.com/pkg/errors"
 	"github.com/reallyoldfogie/mc-protocol-go/data/1.21.3/basetypes"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -592,9 +591,6 @@ func (t *UpdateStructureBlock) ReadFrom(r io.Reader) (totalBytes int64, err erro
 func (t UpdateStructureBlock) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[UpdateStructureBlock.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Location.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {

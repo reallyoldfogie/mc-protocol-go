@@ -7,7 +7,6 @@ import (
 	"github.com/pkg/errors"
 	"github.com/reallyoldfogie/mc-protocol-go/models"
 	"io"
-	"log"
 )
 
 // Protodef: [
@@ -124,9 +123,6 @@ func (t *FeatureFlags) ReadFrom(r io.Reader) (totalBytes int64, err error) {
 func (t FeatureFlags) WriteTo(w io.Writer) (totalBytes int64, err error) {
 	var bytesWritten int64
 
-	defer func() {
-		log.Printf("[FeatureFlags.WriteTo] totalBytes: %d err: %#v", totalBytes, err)
-	}()
 	bytesWritten, err = t.Features.WriteTo(w)
 	totalBytes += bytesWritten
 	if err != nil {
